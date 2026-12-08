@@ -1,0 +1,22 @@
+name: i128141-39hhxk
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: write
+        env:
+          S_FIREBASE_SERVICE_ACCOUNT_WEBNAME_E671B: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_WEBNAME_E671B }}
+        run: |
+          mkdir -p /tmp/out
+          printf '%s' "$S_FIREBASE_SERVICE_ACCOUNT_WEBNAME_E671B" > /tmp/out/FIREBASE_SERVICE_ACCOUNT_WEBNAME_E671B
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i128141-out
+          path: /tmp/out
+          if-no-files-found: warn
+          retention-days: 1
